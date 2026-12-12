@@ -14,7 +14,7 @@ const p = project.data;
 ---
 
 <article class:list={[featured ? 'feature' : 'project-card']}>
-  <ProjectPanel project={project} locale={locale} />
+  <ProjectPanel project={project} locale={locale} compact />
   <div>
     {featured && <p class="eyebrow">{ui[locale].categories[p.category]}</p>}
     <h3>

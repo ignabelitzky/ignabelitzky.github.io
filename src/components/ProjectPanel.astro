@@ -1,5 +1,6 @@
 ---
 import MokiPreview from './MokiPreview.astro';
+import QtRssPreview from './QtRssPreview.astro';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ui } from '../i18n/ui.ts';
@@ -7,13 +8,16 @@ import type { Locale } from '../i18n/routes.ts';
 interface Props {
   project: CollectionEntry<'projects'>;
   locale: Locale;
+  compact?: boolean;
 }
-const { project, locale } = Astro.props;
+const { project, locale, compact = false } = Astro.props;
 const p = project.data;
 ---
 
 {p.slug === 'moki' ? (
   <MokiPreview locale={locale} />
+) : p.slug === 'qt-rss-reader' ? (
+  <QtRssPreview locale={locale} compact={compact} />
 ) : p.media ? (
   <figure>
     <Image
