@@ -1,6 +1,7 @@
 ---
 import MokiPreview from './MokiPreview.astro';
 import QtRssPreview from './QtRssPreview.astro';
+import ProjectScreenshot from './ProjectScreenshot.astro';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ui } from '../i18n/ui.ts';
@@ -18,6 +19,10 @@ const p = project.data;
   <MokiPreview locale={locale} />
 ) : p.slug === 'qt-rss-reader' ? (
   <QtRssPreview locale={locale} compact={compact} />
+) : ['video-to-ascii', 'boids-simulation', 'periodic-table', 'periodic-table-3d'].includes(
+    p.slug,
+  ) ? (
+  <ProjectScreenshot slug={p.slug} name={p.name} locale={locale} compact={compact} />
 ) : p.media ? (
   <figure>
     <Image

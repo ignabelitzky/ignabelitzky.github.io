@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/routes.ts';
+import ascii from '../assets/project-screenshots/video-to-ascii.png';
+import boids from '../assets/project-screenshots/boids-simulation.png';
+import periodic from '../assets/project-screenshots/periodic-table.png';
+import periodic3d from '../assets/project-screenshots/periodic-table-3d.png';
+
+interface Props {
+  slug: string;
+  name: string;
+  locale: Locale;
+  compact?: boolean;
+}
+const { slug, name, locale, compact = false } = Astro.props;
+const screenshots = {
+  'video-to-ascii': {
+    image: ascii,
+    alt: {
+      es: 'Video to ASCII reproduciendo un video con caracteres en la terminal, junto al menú de clips.',
+      en: 'Video to ASCII playing a video as terminal characters beside the clip menu.',
+    },
+  },
+  'boids-simulation': {
+    image: boids,
+    alt: {
+      es: 'Boids Simulation con agentes sobre un fondo submarino y controles de alineación, cohesión y separación.',
+      en: 'Boids Simulation with agents against an underwater background and alignment, cohesion and separation controls.',
+    },
+  },
+  'periodic-table': {
+    image: periodic,
+    alt: {
+      es: 'Tabla periódica en Qt con elementos por color, búsqueda de hidrógeno y una ventana con sus propiedades.',
+      en: 'Qt periodic table with color-coded elements, a hydrogen search and a window showing its properties.',
+    },
+  },
+  'periodic-table-3d': {
+    image: periodic3d,
+    alt: {
+      es: 'Tabla periódica 3D en perspectiva con el tungsteno seleccionado y su panel de propiedades.',
+      en: 'Periodic Table 3D in perspective with tungsten selected and its properties panel visible.',
+    },
+  },
+};
+const shot = screenshots[slug as keyof typeof screenshots];
+const enlarge = locale === 'es' ? 'Abrir captura completa' : 'Open full screenshot';
+---
+
+{shot && (
+  <figure>
+    <a href={shot.image.src} target="_blank" rel="noopener" aria-label={`${enlarge} — ${name}`}>
+      <Image
+        src={shot.image}
+        alt={shot.alt[locale]}
+        widths={[350, 560, 1120, shot.image.width]}
+        sizes={
+          compact
+            ? '(max-width: 767px) calc(100vw - 40px), 560px'
+            : '(max-width: 767px) calc(100vw - 40px), 1120px'
+        }
+        format="webp"
+        loading="lazy"
+        class="project-image"
+      />
+    </a>
+    <figcaption class="notice">
+      {locale === 'es'
+        ? 'Captura de la demo original. Pulsá para ampliar.'
+        : 'Screenshot from the original demo. Click to enlarge.'}
+    </figcaption>
+  </figure>
+)}
