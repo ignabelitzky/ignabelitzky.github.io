@@ -137,20 +137,20 @@ const views = [
     background: var(--accent);
     border-color: var(--accent);
   }
-  .shot-dark {
+  .moki-preview .shot-dark {
     display: none;
   }
-  :global([data-theme='dark']) .shot-light {
+  :global([data-theme='dark']) .moki-preview .shot-light {
     display: none;
   }
-  :global([data-theme='dark']) .shot-dark {
+  :global([data-theme='dark']) .moki-preview .shot-dark {
     display: block;
   }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .shot-light {
+    :global(:root:not([data-theme='light'])) .moki-preview .shot-light {
       display: none;
     }
-    :global(:root:not([data-theme='light'])) .shot-dark {
+    :global(:root:not([data-theme='light'])) .moki-preview .shot-dark {
       display: block;
     }
   }

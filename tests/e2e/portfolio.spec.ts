@@ -591,7 +591,9 @@ test('Theme popup: localized typeahead, Tab cancellation, outside dismissal and 
 });
 
 for (const locale of ['en', 'es'] as const) {
-  test(`${locale}: Moki screenshots switch and source stays private`, async ({ page }) => {
+  test(`${locale}: Moki screenshots switch and source stays private`, async ({
+    page,
+  }, testInfo) => {
     await page.goto(detailPath(locale, 'projects', 'moki'));
     const preview = page.locator('.moki-preview');
     await expect(preview.locator('[data-shot="0"]')).toBeVisible();
@@ -605,6 +607,9 @@ for (const locale of ['en', 'es'] as const) {
       .click();
     await expect(preview.locator('[data-shot="2"]')).toBeVisible();
     const image = preview.locator('[data-shot="2"] .shot-link:visible img');
+    await expect(image).toHaveCount(1);
+    const activeTheme = testInfo.project.use.colorScheme === 'dark' ? 'dark' : 'light';
+    await expect(preview.locator(`[data-shot="2"] .shot-${activeTheme}`)).toBeVisible();
     await image.scrollIntoViewIfNeeded();
     await expect(image).toHaveJSProperty('complete', true);
     await expect
