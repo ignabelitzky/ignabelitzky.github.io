@@ -1,4 +1,5 @@
 ---
+import PreviewFrame from './PreviewFrame.astro';
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/routes.ts';
 import lightProducts from '../assets/moki/light-products.png';
@@ -43,59 +44,57 @@ const views = [
 ---
 
 <section class="moki-preview" aria-label={es ? 'Capturas de Moki' : 'Moki screenshots'}>
-  <div class="preview-heading">
-    <strong>Moki</strong>
-    <span>{es ? 'Aplicación de escritorio' : 'Desktop application'}</span>
-  </div>
-  <div class="preview-choices" hidden>
+  <PreviewFrame name="Moki" category={es ? 'Aplicación de escritorio' : 'Desktop application'}>
+    <div class="preview-choices" hidden>
+      {views.map((view, index) => (
+        <button type="button" data-view={index} aria-pressed={index === 0}>
+          {view.label}
+        </button>
+      ))}
+    </div>
     {views.map((view, index) => (
-      <button type="button" data-view={index} aria-pressed={index === 0}>
-        {view.label}
-      </button>
+      <figure data-shot={index}>
+        <a
+          class="shot-link shot-light"
+          href={view.light.src}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
+        >
+          <Image
+            src={view.light}
+            alt={view.alt}
+            widths={[560, 1120, 1440]}
+            sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
+            format="webp"
+            loading="lazy"
+          />
+        </a>
+        <a
+          class="shot-link shot-dark"
+          href={view.dark.src}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
+        >
+          <Image
+            src={view.dark}
+            alt={view.alt}
+            widths={[560, 1120, 1440]}
+            sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
+            format="webp"
+            loading="lazy"
+          />
+        </a>
+        <figcaption>
+          {view.label} ·{' '}
+          {es
+            ? 'Captura real con datos de prueba. Pulsá para ampliar.'
+            : 'Real screenshot with test data. Click to enlarge.'}
+        </figcaption>
+      </figure>
     ))}
-  </div>
-  {views.map((view, index) => (
-    <figure data-shot={index}>
-      <a
-        class="shot-link shot-light"
-        href={view.light.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
-      >
-        <Image
-          src={view.light}
-          alt={view.alt}
-          widths={[560, 1120, 1440]}
-          sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
-          format="webp"
-          loading="lazy"
-        />
-      </a>
-      <a
-        class="shot-link shot-dark"
-        href={view.dark.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
-      >
-        <Image
-          src={view.dark}
-          alt={view.alt}
-          widths={[560, 1120, 1440]}
-          sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
-          format="webp"
-          loading="lazy"
-        />
-      </a>
-      <figcaption>
-        {view.label} ·{' '}
-        {es
-          ? 'Captura real con datos de prueba. Pulsá para ampliar.'
-          : 'Real screenshot with test data. Click to enlarge.'}
-      </figcaption>
-    </figure>
-  ))}
+  </PreviewFrame>
 </section>
 
 <script>
@@ -116,30 +115,6 @@ const views = [
 </script>
 
 <style>
-  .moki-preview {
-    min-width: 0;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-  .preview-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .preview-heading strong {
-    font-size: 18px;
-    letter-spacing: -0.03em;
-  }
-  .preview-heading span,
-  figcaption {
-    color: var(--muted);
-    font-size: 12px;
-  }
   .preview-choices {
     display: flex;
     gap: 6px;
@@ -162,17 +137,6 @@ const views = [
     background: var(--accent);
     border-color: var(--accent);
   }
-  .shot-link {
-    display: block;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .shot-link img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
   .shot-dark {
     display: none;
   }
@@ -190,16 +154,7 @@ const views = [
       display: block;
     }
   }
-  figcaption {
-    margin-top: 10px;
-    line-height: 1.6;
-  }
   figure + figure {
     margin-top: 16px;
-  }
-  @media (max-width: 767px) {
-    .moki-preview {
-      padding: 12px;
-    }
   }
 </style>

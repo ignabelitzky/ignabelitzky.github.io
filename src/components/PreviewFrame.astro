@@ -1,0 +1,63 @@
+---
+interface Props {
+  name: string;
+  category: string;
+}
+const { name, category } = Astro.props;
+---
+
+<div class="preview-frame">
+  <div class="preview-heading">
+    <strong>{name}</strong>
+    <span>{category}</span>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .preview-frame {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .preview-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .preview-heading strong {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .preview-heading span,
+  .preview-frame :global(figcaption) {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .preview-frame :global(figcaption) {
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  .preview-frame :global(figure > a) {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .preview-frame :global(figure img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+  }
+  @media (max-width: 767px) {
+    .preview-frame {
+      padding: 12px;
+    }
+  }
+</style>

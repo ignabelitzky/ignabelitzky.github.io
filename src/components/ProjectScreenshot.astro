@@ -1,4 +1,5 @@
 ---
+import PreviewFrame from './PreviewFrame.astro';
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/routes.ts';
 import ascii from '../assets/project-screenshots/video-to-ascii.png';
@@ -10,9 +11,10 @@ interface Props {
   slug: string;
   name: string;
   locale: Locale;
+  category: string;
   compact?: boolean;
 }
-const { slug, name, locale, compact = false } = Astro.props;
+const { slug, name, locale, category, compact = false } = Astro.props;
 const screenshots = {
   'video-to-ascii': {
     image: ascii,
@@ -48,26 +50,28 @@ const enlarge = locale === 'es' ? 'Abrir captura completa' : 'Open full screensh
 ---
 
 {shot && (
-  <figure>
-    <a href={shot.image.src} target="_blank" rel="noopener" aria-label={`${enlarge} — ${name}`}>
-      <Image
-        src={shot.image}
-        alt={shot.alt[locale]}
-        widths={[350, 560, 1120, shot.image.width]}
-        sizes={
-          compact
-            ? '(max-width: 767px) calc(100vw - 40px), 560px'
-            : '(max-width: 767px) calc(100vw - 40px), 1120px'
-        }
-        format="webp"
-        loading="lazy"
-        class="project-image"
-      />
-    </a>
-    <figcaption class="notice">
-      {locale === 'es'
-        ? 'Captura de la demo original. Pulsá para ampliar.'
-        : 'Screenshot from the original demo. Click to enlarge.'}
-    </figcaption>
-  </figure>
+  <PreviewFrame name={name} category={category}>
+    <figure>
+      <a href={shot.image.src} target="_blank" rel="noopener" aria-label={`${enlarge} — ${name}`}>
+        <Image
+          src={shot.image}
+          alt={shot.alt[locale]}
+          widths={[350, 560, 1120, shot.image.width]}
+          sizes={
+            compact
+              ? '(max-width: 767px) calc(100vw - 40px), 560px'
+              : '(max-width: 767px) calc(100vw - 40px), 1120px'
+          }
+          format="webp"
+          loading="lazy"
+          class="project-image"
+        />
+      </a>
+      <figcaption>
+        {locale === 'es'
+          ? 'Captura de la demo original. Pulsá para ampliar.'
+          : 'Screenshot from the original demo. Click to enlarge.'}
+      </figcaption>
+    </figure>
+  </PreviewFrame>
 )}

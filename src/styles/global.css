@@ -683,6 +683,9 @@ p {
     padding: 24px;
   }
 }
+.project-card > div:last-child {
+  margin-top: 20px;
+}
 .project-card p {
   color: var(--muted);
 }

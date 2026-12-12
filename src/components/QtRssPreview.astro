@@ -1,4 +1,5 @@
 ---
+import PreviewFrame from './PreviewFrame.astro';
 import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/routes.ts';
 import reader from '../assets/qt-rss-reader/reader.png';
@@ -32,78 +33,44 @@ const views = [
   class="rss-preview"
   aria-label={es ? 'Capturas de Qt RSS Reader' : 'Qt RSS Reader screenshots'}
 >
-  <div class="preview-heading">
-    <strong>Qt RSS Reader</strong>
-    <span>{es ? 'Aplicación de escritorio' : 'Desktop application'}</span>
-  </div>
-  {views.slice(0, compact ? 1 : views.length).map((view) => (
-    <figure>
-      <a
-        class:list={['shot-link', { 'dialog-shot': view.image === addFeed }]}
-        href={view.image.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
-      >
-        <Image
-          src={view.image}
-          alt={view.alt}
-          widths={view.image === reader ? [560, 1120, 1440] : [420]}
-          sizes={
-            view.image === reader
-              ? '(max-width: 767px) calc(100vw - 64px), 1120px'
-              : '(max-width: 480px) calc(100vw - 64px), 420px'
-          }
-          format="webp"
-          loading="lazy"
-        />
-      </a>
-      <figcaption>
-        {view.label} ·{' '}
-        {es
-          ? 'Captura real con datos de demostración. Pulsá para ampliar.'
-          : 'Real screenshot with demo data. Click to enlarge.'}
-      </figcaption>
-    </figure>
-  ))}
+  <PreviewFrame
+    name="Qt RSS Reader"
+    category={es ? 'Aplicación de escritorio' : 'Desktop application'}
+  >
+    {views.slice(0, compact ? 1 : views.length).map((view) => (
+      <figure>
+        <a
+          class:list={['shot-link', { 'dialog-shot': view.image === addFeed }]}
+          href={view.image.src}
+          target="_blank"
+          rel="noopener"
+          aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
+        >
+          <Image
+            src={view.image}
+            alt={view.alt}
+            widths={view.image === reader ? [560, 1120, 1440] : [420]}
+            sizes={
+              view.image === reader
+                ? '(max-width: 767px) calc(100vw - 64px), 1120px'
+                : '(max-width: 480px) calc(100vw - 64px), 420px'
+            }
+            format="webp"
+            loading="lazy"
+          />
+        </a>
+        <figcaption>
+          {view.label} ·{' '}
+          {es
+            ? 'Captura real con datos de demostración. Pulsá para ampliar.'
+            : 'Real screenshot with demo data. Click to enlarge.'}
+        </figcaption>
+      </figure>
+    ))}
+  </PreviewFrame>
 </section>
 
 <style>
-  .rss-preview {
-    min-width: 0;
-    padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--panel);
-  }
-  .preview-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .preview-heading strong {
-    font-size: 18px;
-    letter-spacing: -0.03em;
-  }
-  .preview-heading span,
-  figcaption {
-    color: var(--muted);
-    font-size: 12px;
-  }
-  .shot-link {
-    display: block;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-  }
-  .shot-link img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
   .dialog-shot {
     display: flex;
     justify-content: center;
@@ -115,17 +82,10 @@ const views = [
     max-width: 100%;
     object-fit: contain;
   }
-  figcaption {
-    margin-top: 10px;
-    line-height: 1.6;
-  }
   figure + figure {
     margin-top: 24px;
   }
   @media (max-width: 767px) {
-    .rss-preview {
-      padding: 12px;
-    }
     .dialog-shot {
       padding: 12px;
     }

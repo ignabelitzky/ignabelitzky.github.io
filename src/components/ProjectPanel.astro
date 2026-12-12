@@ -1,4 +1,5 @@
 ---
+import PreviewFrame from './PreviewFrame.astro';
 import MokiPreview from './MokiPreview.astro';
 import QtRssPreview from './QtRssPreview.astro';
 import ProjectScreenshot from './ProjectScreenshot.astro';
@@ -22,20 +23,28 @@ const p = project.data;
 ) : ['video-to-ascii', 'boids-simulation', 'periodic-table', 'periodic-table-3d'].includes(
     p.slug,
   ) ? (
-  <ProjectScreenshot slug={p.slug} name={p.name} locale={locale} compact={compact} />
+  <ProjectScreenshot
+    slug={p.slug}
+    name={p.name}
+    category={ui[locale].categories[p.category]}
+    locale={locale}
+    compact={compact}
+  />
 ) : p.media ? (
-  <figure>
-    <Image
-      src={p.media.image}
-      alt={p.media.alt[locale]}
-      widths={[350, 560, 1120]}
-      sizes="(max-width: 767px) calc(100vw - 40px), 560px"
-      format="webp"
-      loading="lazy"
-      class="project-image"
-    />
-    <figcaption class="notice">{p.media.credit[locale]}</figcaption>
-  </figure>
+  <PreviewFrame name={p.name} category={ui[locale].categories[p.category]}>
+    <figure>
+      <Image
+        src={p.media.image}
+        alt={p.media.alt[locale]}
+        widths={[350, 560, 1120]}
+        sizes="(max-width: 767px) calc(100vw - 40px), 560px"
+        format="webp"
+        loading="lazy"
+        class="project-image"
+      />
+      <figcaption>{p.media.credit[locale]}</figcaption>
+    </figure>
+  </PreviewFrame>
 ) : (
   <div
     class:list={[
