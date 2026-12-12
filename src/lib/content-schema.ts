@@ -33,6 +33,7 @@ export const projectSchema = z
     order: z.number().int().positive(),
     featured: z.boolean().default(false),
     treatment: z.enum(['neutral', 'inverse', 'soft']).default('neutral'),
+    closedSource: z.boolean().default(false),
     source: z
       .url()
       .refine((value) => {
@@ -82,7 +83,11 @@ export const projectSchema = z
     translations: z.object({ en: localizedProjectSchema, es: localizedProjectSchema }).strict(),
   })
   .strict()
-  .refine((entry) => Boolean(entry.source || entry.website), 'Provide a public source or website');
+  .refine(
+    (entry) =>
+      entry.closedSource ? !entry.source && !entry.website : Boolean(entry.source || entry.website),
+    'Closed-source projects must omit external links; other projects need a public source or website',
+  );
 
 export type ProjectData = z.infer<typeof projectSchema>;
 

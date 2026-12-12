@@ -2,7 +2,7 @@
   "slug": "qt-rss-reader",
   "name": "Qt RSS Reader",
   "category": "desktop",
-  "order": 1,
+  "order": 2,
   "featured": true,
   "treatment": "neutral",
   "source": "https://github.com/ignabelitzky/qt-rss-reader",

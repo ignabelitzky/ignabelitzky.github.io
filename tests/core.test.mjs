@@ -92,13 +92,14 @@ const projectFiles = readdirSync(new URL('../src/content/projects/', import.meta
 const entries = projectFiles.map((file) =>
   JSON.parse(readFileSync(new URL('../src/content/projects/' + file, import.meta.url), 'utf8')),
 );
-test('All ten portfolio project entries validate against the actual project schema', () => {
-  assert.equal(entries.length, 10);
+test('All eleven portfolio project entries validate against the actual project schema', () => {
+  assert.equal(entries.length, 11);
   for (const entry of entries) assert.equal(projectSchema.safeParse(entry).success, true);
   assert.equal(new Set(entries.map((p) => p.slug)).size, entries.length);
   assert.deepEqual(
     entries.sort((a, b) => a.order - b.order).map((p) => p.name),
     [
+      'Moki',
       'Qt RSS Reader',
       'Video to ASCII',
       'Boids Simulation',
@@ -113,7 +114,7 @@ test('All ten portfolio project entries validate against the actual project sche
   );
 });
 test('Schema rejects missing translations, unsafe URLs, invalid slugs and unverified extra fields', () => {
-  const source = entries[0];
+  const source = entries.find((entry) => entry.slug === 'qt-rss-reader');
   const failures = [
     { ...source, translations: { en: source.translations.en } },
     { ...source, source: 'javascript:alert(1)' },
@@ -162,7 +163,7 @@ test('Every project keeps the detail route when switching languages', () => {
 test('Featured order, public source attribution and research credit remain exact', () => {
   assert.deepEqual(
     entries.filter((p) => p.featured).map((p) => p.slug),
-    ['qt-rss-reader', 'video-to-ascii', 'boids-simulation'],
+    ['moki', 'qt-rss-reader', 'video-to-ascii', 'boids-simulation'],
   );
   for (const p of entries) {
     const repo =
@@ -171,7 +172,18 @@ test('Featured order, public source attribution and research credit remain exact
         : p.slug === 'kineticbox-1d'
           ? 'kinetic-box-1d'
           : p.slug;
-    if (p.slug === 'electrocuprum') {
+    if (p.slug === 'moki') {
+      assert.equal(p.closedSource, true);
+      assert.equal(p.source, undefined);
+      assert.equal(p.website, undefined);
+      assert.equal(
+        projectSchema.safeParse({
+          ...p,
+          source: 'https://github.com/ignabelitzky/moki-management-system',
+        }).success,
+        false,
+      );
+    } else if (p.slug === 'electrocuprum') {
       assert.equal(p.source, undefined);
       assert.equal(p.website, 'https://www.electrocuprum.com/');
     } else if (p.slug === 'veterinaria-dacor') {

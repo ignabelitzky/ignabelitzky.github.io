@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/routes.ts';
+import lightProducts from '../assets/moki/light-products.png';
+import darkProducts from '../assets/moki/dark-products.png';
+import lightSales from '../assets/moki/light-sales.png';
+import darkSales from '../assets/moki/dark-sales.png';
+import lightForm from '../assets/moki/light-product-form.png';
+import darkForm from '../assets/moki/dark-product-form.png';
+import lightFormEs from '../assets/moki/light-product-form-es.png';
+import darkFormEs from '../assets/moki/dark-product-form-es.png';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const es = locale === 'es';
+const views = [
+  {
+    label: es ? 'Catálogo' : 'Catalog',
+    light: lightProducts,
+    dark: darkProducts,
+    alt: es
+      ? 'Catálogo de productos de Moki con artículos de prueba, búsqueda e importación CSV. Interfaz en inglés.'
+      : 'Moki product catalog with sample items, search and CSV import.',
+  },
+  {
+    label: es ? 'Ventas' : 'Sales',
+    light: lightSales,
+    dark: darkSales,
+    alt: es
+      ? 'Pantalla de ventas de Moki con datos de prueba. Interfaz en inglés.'
+      : 'Moki sales screen with test data.',
+  },
+  {
+    label: es ? 'Productos' : 'Products',
+    light: es ? lightFormEs : lightForm,
+    dark: es ? darkFormEs : darkForm,
+    alt: es
+      ? 'Formulario real de Moki para crear un producto, en español.'
+      : 'Actual Moki form for creating a product, in English.',
+  },
+];
+---
+
+<section class="moki-preview" aria-label={es ? 'Capturas de Moki' : 'Moki screenshots'}>
+  <div class="preview-heading">
+    <strong>Moki</strong>
+    <span>{es ? 'Aplicación de escritorio' : 'Desktop application'}</span>
+  </div>
+  <div class="preview-choices" hidden>
+    {views.map((view, index) => (
+      <button type="button" data-view={index} aria-pressed={index === 0}>
+        {view.label}
+      </button>
+    ))}
+  </div>
+  {views.map((view, index) => (
+    <figure data-shot={index}>
+      <a
+        class="shot-link shot-light"
+        href={view.light.src}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
+      >
+        <Image
+          src={view.light}
+          alt={view.alt}
+          widths={[560, 1120, 1440]}
+          sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
+          format="webp"
+          loading="lazy"
+        />
+      </a>
+      <a
+        class="shot-link shot-dark"
+        href={view.dark.src}
+        target="_blank"
+        rel="noopener"
+        aria-label={`${view.label} — ${es ? 'abrir captura completa en otra pestaña' : 'open full screenshot in a new tab'}`}
+      >
+        <Image
+          src={view.dark}
+          alt={view.alt}
+          widths={[560, 1120, 1440]}
+          sizes="(max-width: 767px) calc(100vw - 32px), 1120px"
+          format="webp"
+          loading="lazy"
+        />
+      </a>
+      <figcaption>
+        {view.label} ·{' '}
+        {es
+          ? 'Captura real con datos de prueba. Pulsá para ampliar.'
+          : 'Real screenshot with test data. Click to enlarge.'}
+      </figcaption>
+    </figure>
+  ))}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.moki-preview').forEach((preview) => {
+    const choices = preview.querySelector<HTMLElement>('.preview-choices');
+    const buttons = preview.querySelectorAll<HTMLButtonElement>('button[data-view]');
+    const shots = preview.querySelectorAll<HTMLElement>('[data-shot]');
+    const select = (index: number) => {
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      shots.forEach((shot, i) => {
+        shot.hidden = i !== index;
+      });
+    };
+    buttons.forEach((button, index) => button.addEventListener('click', () => select(index)));
+    select(0);
+    if (choices) choices.hidden = false;
+  });
+</script>
+
+<style>
+  .moki-preview {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .preview-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .preview-heading strong {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+  }
+  .preview-heading span,
+  figcaption {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .preview-choices {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--control);
+    border-radius: 4px;
+    color: var(--ink);
+    background: var(--surface);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+  }
+  button[aria-pressed='true'] {
+    color: var(--button-text);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .shot-link {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .shot-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .shot-dark {
+    display: none;
+  }
+  :global([data-theme='dark']) .shot-light {
+    display: none;
+  }
+  :global([data-theme='dark']) .shot-dark {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .shot-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .shot-dark {
+      display: block;
+    }
+  }
+  figcaption {
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  figure + figure {
+    margin-top: 16px;
+  }
+  @media (max-width: 767px) {
+    .moki-preview {
+      padding: 12px;
+    }
+  }
+</style>

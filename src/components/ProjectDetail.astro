@@ -34,6 +34,11 @@ const alternates = {
     <p class="eyebrow">{ui[locale].categories[p.category]}</p>
     <h1>{p.name}</h1>
     <p>{text.summary}</p>
+    {p.closedSource && (
+      <p class="notice">
+        {locale === 'es' ? 'Código cerrado · En etapa piloto' : 'Closed source · Pilot stage'}
+      </p>
+    )}
     <div class="actions">
       {p.website && (
         <a class="button" href={p.website}>

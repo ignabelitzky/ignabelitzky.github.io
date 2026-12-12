@@ -141,8 +141,10 @@ const checks = [
     ),
   },
   {
-    name: 'No excluded private project in source content/config',
-    pass: !/moki/i.test(combined),
+    name: 'Moki remains closed source with no repository links',
+    pass:
+      JSON.parse(readFileSync(resolve(root, 'src/content/projects/moki.json'), 'utf8'))
+        .closedSource === true && !/https?:[^\s"'<>]*moki-management-system/i.test(combined),
   },
   {
     name: 'No remote CSS/font imports',

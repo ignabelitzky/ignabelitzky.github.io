@@ -68,11 +68,20 @@ for (const entry of pages) {
     await expect(page.locator(`[id="${controls}"]`)).toHaveCount(1);
     await expect(page.locator(`[id="${controls}"]`)).toHaveAttribute('role', 'listbox');
     await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(async () => {
+      const visibleImages = [...document.images].filter((image) => image.checkVisibility());
+      await Promise.all(
+        visibleImages.map((image) => {
+          image.loading = 'eager';
+          return image.decode();
+        }),
+      );
+    });
     const metrics = await page.evaluate(() => ({
       width: document.documentElement.clientWidth,
       scrollWidth: document.documentElement.scrollWidth,
       failedImages: [...document.images]
-        .filter((image) => !image.complete || !image.naturalWidth)
+        .filter((image) => image.checkVisibility() && (!image.complete || !image.naturalWidth))
         .map((image) => image.src),
     }));
     expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.width + 1);
@@ -82,7 +91,7 @@ for (const entry of pages) {
     await expect(nav.getByRole('link')).toHaveCount(4);
     const copy = await page.locator('main').innerText();
     expect(copy).not.toMatch(
-      /Moki|Software Engineer|Download CV|Descargar CV|Internal notes|Notas internas/i,
+      /Software Engineer|Download CV|Descargar CV|Internal notes|Notas internas/i,
     );
     if (!entry.error) {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -580,3 +589,34 @@ test('Theme popup: localized typeahead, Tab cancellation, outside dismissal and 
     expect(await page.evaluate(() => document.fonts.check('600 16px Inter'))).toBe(true);
   }
 });
+
+for (const locale of ['en', 'es'] as const) {
+  test(`${locale}: Moki screenshots switch and source stays private`, async ({ page }) => {
+    await page.goto(detailPath(locale, 'projects', 'moki'));
+    const preview = page.locator('.moki-preview');
+    await expect(preview.locator('[data-shot="0"]')).toBeVisible();
+    await preview
+      .getByRole('button', { name: locale === 'es' ? 'Ventas' : 'Sales', exact: true })
+      .click();
+    await expect(preview.locator('[data-shot="1"]')).toBeVisible();
+    await expect(preview.locator('[data-shot="0"]')).toBeHidden();
+    await preview
+      .getByRole('button', { name: locale === 'es' ? 'Productos' : 'Products', exact: true })
+      .click();
+    await expect(preview.locator('[data-shot="2"]')).toBeVisible();
+    const image = preview.locator('[data-shot="2"] .shot-link:visible img');
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty('complete', true);
+    await expect
+      .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0);
+    await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
+    await expect(page.locator('main')).toContainText(
+      locale === 'es' ? 'Código cerrado' : 'Closed source',
+    );
+    await expect(page.locator('header .lang')).toHaveAttribute(
+      'href',
+      detailPath(locale === 'es' ? 'en' : 'es', 'projects', 'moki'),
+    );
+  });
+}

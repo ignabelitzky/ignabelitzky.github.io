@@ -1,4 +1,5 @@
 ---
+import MokiPreview from './MokiPreview.astro';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { ui } from '../i18n/ui.ts';
@@ -11,7 +12,9 @@ const { project, locale } = Astro.props;
 const p = project.data;
 ---
 
-{p.media ? (
+{p.slug === 'moki' ? (
+  <MokiPreview locale={locale} />
+) : p.media ? (
   <figure>
     <Image
       src={p.media.image}

@@ -93,7 +93,7 @@ for file,p in pages.items():
     relative=str(file.relative_to(DIST.resolve()));text=file.read_text()
     check(relative+' semantic core',sum(t=='h1' for t,a in p.tags)==1 and sum(t=='main' for t,a in p.tags)==1 and sum(t=='header' for t,a in p.tags)==1 and sum(t=='footer' for t,a in p.tags)==1 and len(p.ids)==len(set(p.ids)))
     check(relative+' accessible shell hooks',any(t=='summary' for t,a in p.tags) and all(a.get('aria-label') for t,a in p.tags if t=='nav') and all('alt' in a and a.get('width') and a.get('height') for t,a in p.tags if t=='img') and any(t=='a' and a.get('href')=='#main' for t,a in p.tags))
-    check(relative+' no unsupported public claims/content',not re.search(r'Moki|Software Engineer|Download CV|Internal notes|Notas internas|10x faster',text,re.I))
+    check(relative+' no unsupported public claims/content',not re.search(r'Software Engineer|Download CV|Internal notes|Notas internas|10x faster',text,re.I))
     external_scripts=[a.get('src','') for t,a in p.tags if t=='script' and urlsplit(a.get('src','')).netloc]
     expected_consent=bool(GA_MEASUREMENT_ID)
     check(relative+' GA4 absent from static HTML; consent UI only when configured',not external_scripts and (('data-consent' in text)==expected_consent))
@@ -141,12 +141,12 @@ for lang in ('en','es'):
     home=(DIST/(prefix+'index.html')).read_text()
     about=(DIST/(prefix+'about/index.html')).read_text()
     writing=(DIST/(prefix+'writing/index.html')).read_text()
-    check(lang+' full index links all details and available sources or websites',all('/'+prefix+'projects/'+p['slug']+'/' in index and (p.get('source') or p['website']) in index for p in projects))
+    check(lang+' full index links all details and available sources or websites',all('/'+prefix+'projects/'+p['slug']+'/' in index and (p.get('closedSource') or (p.get('source') or p.get('website', '')) in index) for p in projects))
     web_projects=[p for p in projects if p['category']=='web']
     check(lang+' home links both web case studies and live websites', ('Últimos trabajos en desarrollo web' if lang=='es' else 'Latest web development work') in home and all('/'+prefix+'projects/'+p['slug']+'/' in home and p['website'] in home for p in web_projects))
     electrocuprum=(DIST/(prefix+'projects/electrocuprum/index.html')).read_text()
     check(lang+' private client source is not advertised', 'https://github.com/' not in electrocuprum.split('<main',1)[1].split('</main>',1)[0])
-    check(lang+' home keeps the three approved featured projects',all('/'+prefix+'projects/'+p['slug']+'/' in home for p in projects[:3]) and '/'+prefix+'projects/periodic-table/' not in home)
+    check(lang+' home keeps all featured projects',all('/'+prefix+'projects/'+p['slug']+'/' in home for p in projects if p.get('featured')) and '/'+prefix+'projects/periodic-table/' not in home)
     check(lang+' all six gallery entries and source directories',all(e['name'] in gallery and e['source'] in gallery and e['translations'][lang]['summary'] in unescape(gallery) for e in experiments))
     check(lang+' gallery experimental/prototype labels',('Experimental' if lang=='es' else 'Experimental') in gallery and ('Prototipo' if lang=='es' else 'Prototype') in gallery)
     check(lang+' practical work has approved ongoing period and confirmed responsibilities', ('2023–actualidad' if lang=='es' else '2023–present') in about and 'https://www.veterinariadacor.com/' in about and ('Reconstruir el logo existente' if lang=='es' else 'Reconstruct the existing logo') in about and '/'+prefix+'projects/veterinaria-dacor/' in about)
@@ -166,6 +166,12 @@ for lang in ('en','es'):
             authors=re.search(r'<ol[^>]*>(.*?)</ol>',html,re.S)
             check(lang+' modest research role and full ordered team credit',authors is not None and all(author in unescape(authors.group(1)) for author in project['research']['authors']) and [unescape(authors.group(1)).find(author) for author in project['research']['authors']]==sorted(unescape(authors.group(1)).find(author) for author in project['research']['authors']) and project['research']['preprint'] in html)
 check('No authored articles introduced',not list((ROOT/'src/content/articles').rglob('*.md')))
+
+for lang in ('en', 'es'):
+    prefix = 'es/' if lang == 'es' else ''
+    moki = (DIST / (prefix + 'projects/moki/index.html')).read_text()
+    main = moki.split('<main', 1)[1].split('</main>', 1)[0]
+    check(lang + ' Moki screenshots and closed-source notice', 'moki-preview' in main and ('Código cerrado' if lang == 'es' else 'Closed source') in main and 'https://github.com/' not in main)
 
 report={'phase':'improvement-2','method':'Actual built HTML, CSS, routes, metadata, sitemap and local asset inspection. No browser execution.','passed':sum(c['pass'] for c in checks),'total':len(checks),'checks':checks,'browser_qa':'not run'}
 evidence = ROOT / os.environ['QA_EVIDENCE_DIR'] if os.environ.get('QA_EVIDENCE_DIR') else ROOT / 'evidence'

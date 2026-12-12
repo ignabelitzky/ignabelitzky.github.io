@@ -1,0 +1,37 @@
+{
+  "slug": "moki",
+  "name": "Moki",
+  "category": "desktop",
+  "order": 1,
+  "featured": true,
+  "closedSource": true,
+  "technologies": ["C++23", "Qt 6", "PostgreSQL"],
+  "translations": {
+    "en": {
+      "summary": "Desktop management software for veterinary practices and pet shops. Sales, inventory, customers and clinical care in one workspace.",
+      "context": "Moki brings the daily work of a veterinary practice, a pet shop, or both into a desktop application. It is designed for a single location, with workstations sharing a PostgreSQL database over the local network. The project is in its pilot stage and its source code is private.",
+      "features": [
+        "Manage products, barcodes, stock movements and CSV catalog imports.",
+        "Record sales, refunds and returns, and reconcile the shared cash drawer.",
+        "Keep customer and pet records, clinical histories and PDF exports.",
+        "Schedule appointments, vaccination reminders and shared tasks.",
+        "Work with staff roles, English and Argentine Spanish, and light and dark themes."
+      ],
+      "engineeringFocus": "Built with C++23, Qt 6 Widgets and PostgreSQL. The application separates interface, services and persistence, uses versioned database migrations, and stores monetary amounts as integer minor units. Server and Client installations support work across a local network.",
+      "role": "I develop Moki, from its desktop interface and business workflows to database integration, installation and verification. It is a closed-source project; this portfolio presents its functionality without publishing its implementation."
+    },
+    "es": {
+      "summary": "Software de escritorio para veterinarias y pet shops. Ventas, inventario, clientes y atención clínica en un mismo espacio de trabajo.",
+      "context": "Moki reúne el trabajo diario de una veterinaria, un pet shop o ambos en una aplicación de escritorio. Está pensado para un local, con puestos de trabajo que comparten una base de datos PostgreSQL en la red local. El proyecto se encuentra en etapa piloto y su código fuente es privado.",
+      "features": [
+        "Gestionar productos, códigos de barras, movimientos de stock e importaciones de catálogo por CSV.",
+        "Registrar ventas, reembolsos y devoluciones, y conciliar la caja compartida.",
+        "Mantener fichas de clientes y mascotas, historias clínicas y exportaciones a PDF.",
+        "Organizar turnos, recordatorios de vacunación y tareas compartidas.",
+        "Trabajar con roles de personal, español argentino e inglés, y temas claro y oscuro."
+      ],
+      "engineeringFocus": "Desarrollado con C++23, Qt 6 Widgets y PostgreSQL. La aplicación separa interfaz, servicios y persistencia, utiliza migraciones de base de datos versionadas y guarda los importes como enteros en unidades monetarias menores. Las instalaciones de Servidor y Cliente permiten trabajar en red local.",
+      "role": "Desarrollo Moki, desde la interfaz de escritorio y los flujos de gestión hasta la integración con la base de datos, la instalación y la verificación. Es un proyecto de código cerrado; este portfolio presenta sus funcionalidades sin publicar su implementación."
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "slug": "periodic-table",
   "name": "Periodic Table",
   "category": "desktop",
-  "order": 4,
+  "order": 5,
   "featured": false,
   "treatment": "neutral",
   "source": "https://github.com/ignabelitzky/periodic-table",

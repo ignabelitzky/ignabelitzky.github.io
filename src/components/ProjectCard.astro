@@ -21,6 +21,11 @@ const p = project.data;
       <a href={detailPath(locale, 'projects', p.slug)}>{p.name}</a>
     </h3>
     <p class="muted">{p.translations[locale].summary}</p>
+    {p.closedSource && (
+      <p class="notice">
+        {locale === 'es' ? 'Código cerrado · En etapa piloto' : 'Closed source · Pilot stage'}
+      </p>
+    )}
     <ul class="tags" aria-label={locale === 'en' ? 'Technologies' : 'Tecnologías'}>
       {p.technologies.map((technology) => (
         <li class="tag">{technology}</li>

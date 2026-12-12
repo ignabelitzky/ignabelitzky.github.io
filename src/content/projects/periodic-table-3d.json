@@ -2,7 +2,7 @@
   "slug": "periodic-table-3d",
   "name": "Periodic Table 3D",
   "category": "graphics",
-  "order": 5,
+  "order": 6,
   "featured": false,
   "treatment": "neutral",
   "source": "https://github.com/ignabelitzky/periodic-table-3D",

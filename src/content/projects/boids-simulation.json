@@ -2,7 +2,7 @@
   "slug": "boids-simulation",
   "name": "Boids Simulation",
   "category": "graphics",
-  "order": 3,
+  "order": 4,
   "featured": true,
   "treatment": "soft",
   "source": "https://github.com/ignabelitzky/boids-simulation",
