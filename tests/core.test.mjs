@@ -101,16 +101,29 @@ test('All eleven portfolio project entries validate against the actual project s
     [
       'Moki',
       'Qt RSS Reader',
+      'Periodic Table',
       'Video to ASCII',
       'Boids Simulation',
-      'Periodic Table',
       'Periodic Table 3D',
       'EasySubber',
-      'Tiny Programs',
-      'KineticBox 1D',
       'Veterinaria DACOR',
       'ElectroCuprum',
+      'Tiny Programs',
+      'KineticBox 1D',
     ],
+  );
+});
+test('Project numbers follow the category order shown on the projects page', () => {
+  const categories = ['desktop', 'graphics', 'tools', 'web', 'experiments', 'research'];
+  const visibleOrders = categories.flatMap((category) =>
+    entries
+      .filter((project) => project.category === category)
+      .map((project) => project.order)
+      .sort((a, b) => a - b),
+  );
+  assert.deepEqual(
+    visibleOrders,
+    Array.from({ length: entries.length }, (_, index) => index + 1),
   );
 });
 test('Schema rejects missing translations, unsafe URLs, invalid slugs and unverified extra fields', () => {

@@ -2,7 +2,7 @@
   "slug": "video-to-ascii",
   "name": "Video to ASCII",
   "category": "graphics",
-  "order": 3,
+  "order": 4,
   "featured": true,
   "treatment": "inverse",
   "source": "https://github.com/ignabelitzky/video-to-ascii",

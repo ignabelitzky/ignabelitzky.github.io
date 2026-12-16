@@ -26,8 +26,8 @@ const screenshots = {
   'boids-simulation': {
     image: boids,
     alt: {
-      es: 'Boids Simulation con agentes sobre un fondo submarino y controles de alineación, cohesión y separación.',
-      en: 'Boids Simulation with agents against an underwater background and alignment, cohesion and separation controls.',
+      es: 'Boids Simulation con peces sobre un fondo submarino y un panel con controles de movimiento, percepción y cantidad de peces.',
+      en: 'Boids Simulation with fish against an underwater background and a panel for movement, perception and fish count.',
     },
   },
   'periodic-table': {
@@ -68,9 +68,13 @@ const enlarge = locale === 'es' ? 'Abrir captura completa' : 'Open full screensh
         />
       </a>
       <figcaption>
-        {locale === 'es'
-          ? 'Captura de la demo original. Pulsá para ampliar.'
-          : 'Screenshot from the original demo. Click to enlarge.'}
+        {slug === 'boids-simulation'
+          ? locale === 'es'
+            ? 'Captura actual de la aplicación. Pulsá para ampliar.'
+            : 'Current screenshot of the application. Click to enlarge.'
+          : locale === 'es'
+            ? 'Captura de la demo original. Pulsá para ampliar.'
+            : 'Screenshot from the original demo. Click to enlarge.'}
       </figcaption>
     </figure>
   </PreviewFrame>

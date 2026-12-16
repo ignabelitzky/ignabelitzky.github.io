@@ -2,7 +2,7 @@
   "slug": "kineticbox-1d",
   "name": "KineticBox 1D",
   "category": "research",
-  "order": 9,
+  "order": 11,
   "featured": false,
   "treatment": "neutral",
   "source": "https://github.com/ignabelitzky/kinetic-box-1d",

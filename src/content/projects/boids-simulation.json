@@ -2,7 +2,7 @@
   "slug": "boids-simulation",
   "name": "Boids Simulation",
   "category": "graphics",
-  "order": 4,
+  "order": 5,
   "featured": true,
   "treatment": "soft",
   "source": "https://github.com/ignabelitzky/boids-simulation",
@@ -14,6 +14,7 @@
       "features": [
         "Simulate agents following separation, alignment, and cohesion rules.",
         "Adjust steering speeds and forces through sliders.",
+        "Set the fish population from 100 to 1000 with a slider or an exact value, and collapse the controls.",
         "Wrap agents around the window boundaries.",
         "Render each agent’s orientation from its velocity."
       ],
@@ -26,6 +27,7 @@
       "features": [
         "Simular agentes con reglas de separación, alineación y cohesión.",
         "Ajustar velocidades y fuerzas de movimiento mediante controles deslizantes.",
+        "Definir entre 100 y 1000 peces con el control deslizante o un valor exacto, y plegar el panel de controles.",
         "Hacer que los agentes reaparezcan al cruzar los bordes de la ventana.",
         "Representar la orientación de cada agente a partir de su velocidad."
       ],

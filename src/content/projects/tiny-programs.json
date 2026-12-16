@@ -2,7 +2,7 @@
   "slug": "tiny-programs",
   "name": "Tiny Programs",
   "category": "experiments",
-  "order": 8,
+  "order": 10,
   "featured": false,
   "treatment": "neutral",
   "source": "https://github.com/ignabelitzky/tiny-programs",
